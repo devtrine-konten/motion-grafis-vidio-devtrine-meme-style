@@ -219,7 +219,7 @@ export const Header: React.FC<{
             fontWeight: 700,
             fontSize: 28,
             letterSpacing: "0.16em",
-            color: tone === "dark" ? C.cyanLight : tone === "sepia" ? C.sepiaRed : C.cyan,
+            color: tone === "dark" ? C.agSky : tone === "sepia" ? C.sepiaRed : C.agBlue,
             marginBottom: 14,
             height: 36,
           }}
@@ -237,7 +237,7 @@ export const Header: React.FC<{
         color={ink}
         align={align}
         highlight={highlight}
-        highlightColor={tone === "sepia" ? "#E9B9A0" : C.cyanLight}
+        highlightColor={tone === "dark" ? C.agBlue : tone === "sepia" ? "#E9B9A0" : "#BFDBFE"}
         font={tone === "sepia" ? FONT.display : FONT.sans}
         weight={tone === "sepia" ? 700 : 800}
         letterSpacing={tone === "sepia" ? 0 : -0.02}

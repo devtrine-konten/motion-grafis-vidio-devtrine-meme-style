@@ -2,14 +2,14 @@
   "name": "devtrine-history-of-programming",
   "version": "1.0.0",
   "private": true,
-  "description": "Devtrine Studio — educational motion graphics: sejarah programming (Remotion + React + TypeScript)",
+  "description": "Devtrine Studio — Google Antigravity Token & Prompt Caching Audit (Remotion + React + TypeScript)",
   "scripts": {
     "dev": "remotion studio",
     "audio": "node scripts/generate-audio.mjs",
     "vo": "node scripts/sync-vo.mjs",
     "build": "tsc --noEmit && remotion bundle --out-dir=build",
-    "render": "remotion render DevtrinePerlEp04 out/devtrine-sejarah-perl-ep04.mp4",
-    "still": "remotion still DevtrinePerlEp04 out/preview.png --frame=60"
+    "render": "remotion render DevtrineAntigravityTokens out/devtrine-antigravity-token-audit.mp4",
+    "still": "remotion still DevtrineAntigravityTokens out/preview.png --frame=145"
   },
   "dependencies": {
     "@remotion/cli": "4.0.542",

@@ -12,7 +12,7 @@ export type CaptionCue = {
 };
 
 /**
- * Clean Motion-Graphics Burn-In Subtitles (Space Grotesk + Perl Teal / Camel Gold Active Highlight).
+ * Clean Motion-Graphics Burn-In Subtitles (Space Grotesk + Google Antigravity Obsidian & Blue Highlight).
  */
 export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
   const frame = useCurrentFrame();
@@ -48,7 +48,7 @@ export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
     >
       <div
         style={{
-          background: "rgba(4, 21, 39, 0.95)",
+          background: "rgba(11, 15, 25, 0.95)",
           color: C.white,
           fontFamily: FONT.display,
           fontWeight: 700,
@@ -58,14 +58,14 @@ export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
           textAlign: "center",
           padding: "16px 30px",
           borderRadius: 22,
-          border: "1.5px solid rgba(56, 189, 248, 0.32)",
-          boxShadow: "0 22px 48px rgba(4, 21, 39, 0.38)",
+          border: "1.5px solid rgba(96, 165, 250, 0.38)",
+          boxShadow: "0 22px 48px rgba(11, 15, 25, 0.42)",
           maxWidth: 940,
         }}
       >
         {words.map((w, i) => {
-          const clean = w.replace(/[?!.,…]/g, "").toLowerCase();
-          const isHi = cue.hi?.some((h) => h.replace(/[?!.,…]/g, "").toLowerCase() === clean);
+          const clean = w.replace(/[?!.,…:]/g, "").toLowerCase();
+          const isHi = cue.hi?.some((h) => h.replace(/[?!.,…:]/g, "").toLowerCase() === clean);
           const isCurrent = i === activeIdx;
           const wPop = spr(frame, cue.from + i * 1.4, { damping: 16, stiffness: 260 });
           const wordSettled = Math.abs(1 - wPop) < 0.003;
@@ -77,15 +77,15 @@ export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
                 margin: "0 5px",
                 padding: isHi && isCurrent ? "1px 12px" : isHi ? "0 4px" : undefined,
                 borderRadius: isHi && isCurrent ? 10 : undefined,
-                background: isHi && isCurrent ? C.perlTeal : undefined,
+                background: isHi && isCurrent ? C.agBlue : undefined,
                 fontFamily: FONT.display,
                 fontWeight: isHi || isCurrent ? 800 : 700,
                 color: isHi
                   ? isCurrent
-                    ? C.camelSand
-                    : C.camelGold
+                    ? "#FFFFFF"
+                    : C.agSky
                   : isCurrent
-                    ? C.perlSky
+                    ? "#93C5FD"
                     : "rgba(255,255,255,0.92)",
                 transform: wordSettled
                   ? isCurrent

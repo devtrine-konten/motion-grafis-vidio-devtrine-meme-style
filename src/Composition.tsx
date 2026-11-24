@@ -4,30 +4,30 @@ import timelineData from "./timeline-data.json";
 import { AUDIO, C } from "./theme";
 import { lerp } from "./lib/anim";
 import { BLINK_DURATION, BlinkWipe } from "./components/Transition";
-import { Scene01PerlHook } from "./scenes/Scene01PerlHook";
-import { Scene02LarryWall1987 } from "./scenes/Scene02LarryWall1987";
-import { Scene03TextReportProblem } from "./scenes/Scene03TextReportProblem";
-import { Scene04MakeOwnLanguage } from "./scenes/Scene04MakeOwnLanguage";
-import { Scene05OldDevRelateMeme } from "./scenes/Scene05OldDevRelateMeme";
-import { Scene06PerlCapabilities } from "./scenes/Scene06PerlCapabilities";
-import { Scene07AmazonMorganStanley } from "./scenes/Scene07AmazonMorganStanley";
-import { Scene08WhyPerlStrong } from "./scenes/Scene08WhyPerlStrong";
-import { Scene09CamelBookOrigin } from "./scenes/Scene09CamelBookOrigin";
-import { Scene10ProgrammerZooMeme } from "./scenes/Scene10ProgrammerZooMeme";
-import { Scene11SwissArmyChainsawClosing } from "./scenes/Scene11SwissArmyChainsawClosing";
+import { Scene01TokenHook } from "./scenes/Scene01TokenHook";
+import { Scene02NeonAnniversary } from "./scenes/Scene02NeonAnniversary";
+import { Scene03CrossModelReports } from "./scenes/Scene03CrossModelReports";
+import { Scene04IdleShock } from "./scenes/Scene04IdleShock";
+import { Scene05PromptCachingReveal } from "./scenes/Scene05PromptCachingReveal";
+import { Scene06CacheHitExplainer } from "./scenes/Scene06CacheHitExplainer";
+import { Scene07CacheMissDrain } from "./scenes/Scene07CacheMissDrain";
+import { Scene08OfficialFix22 } from "./scenes/Scene08OfficialFix22";
+import { Scene09VerdictEvidence } from "./scenes/Scene09VerdictEvidence";
+import { Scene10DiscussionCTA } from "./scenes/Scene10DiscussionCTA";
+import { Scene11DevtrineOutro } from "./scenes/Scene11DevtrineOutro";
 
 const SCENE_COMPONENTS: Record<string, React.FC> = {
-  hook: Scene01PerlHook,
-  larryOrigin: Scene02LarryWall1987,
-  textProblem: Scene03TextReportProblem,
-  makeOwnLang: Scene04MakeOwnLanguage,
-  oldDevMeme: Scene05OldDevRelateMeme,
-  perlPowers: Scene06PerlCapabilities,
-  enterpriseUsers: Scene07AmazonMorganStanley,
-  whyStrong: Scene08WhyPerlStrong,
-  camelBook: Scene09CamelBookOrigin,
-  programmerZoo: Scene10ProgrammerZooMeme,
-  closing: Scene11SwissArmyChainsawClosing,
+  hook: Scene01TokenHook,
+  neonLaunch: Scene02NeonAnniversary,
+  crossModel: Scene03CrossModelReports,
+  idleReaction: Scene04IdleShock,
+  cacheReveal: Scene05PromptCachingReveal,
+  cacheHit: Scene06CacheHitExplainer,
+  cacheMiss: Scene07CacheMissDrain,
+  officialFix: Scene08OfficialFix22,
+  evidenceSummary: Scene09VerdictEvidence,
+  discussionCta: Scene10DiscussionCTA,
+  outro: Scene11DevtrineOutro,
 };
 
 let cursor = 0;
@@ -36,13 +36,13 @@ export const TIMELINE = timelineData.scenes.map((s) => {
   cursor += s.duration;
   return { ...s, from };
 });
-export const TOTAL_FRAMES = cursor; // 2472 frames = 82.4s @ 30fps
+export const TOTAL_FRAMES = cursor; // 2541 frames = 84.70s @ 30fps
 
 export const MainComposition: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: C.black,
+        backgroundColor: C.agDeep,
         overflow: "hidden",
         WebkitFontSmoothing: "antialiased",
         textRendering: "geometricPrecision",
@@ -59,13 +59,10 @@ export const MainComposition: React.FC = () => {
         }}
       />
 
-      {/* Master Voice-Over (public/audio/vo/vo-synced.wav) */}
-      <Audio
-        src={staticFile("audio/vo/vo-synced.wav")}
-        volume={AUDIO.vo}
-      />
+      {/* Master Voice-Over (public/audio/vo/sync-vo.wav) */}
+      <Audio src={staticFile("audio/vo/sync-vo.wav")} volume={AUDIO.vo} />
 
-      {/* 11 Modular Perl EP.04 Scenes (Unix Blueprint + Camel Oasis + Meme + Devtrine Mascot) */}
+      {/* 11 Modular Antigravity Token Audit Scenes (Devtrine Style + Antigravity Palette) */}
       {TIMELINE.map((sc) => {
         const Comp = SCENE_COMPONENTS[sc.id];
         return (
@@ -75,7 +72,7 @@ export const MainComposition: React.FC = () => {
         );
       })}
 
-      {/* Signature Devtrine BlinkWipe Transitions at scene boundaries */}
+      {/* Signature Devtrine BlinkWipe Transitions in Antigravity Electric Blue */}
       {TIMELINE.slice(1).map((sc) => (
         <Sequence
           key={`wipe-${sc.id}`}
@@ -97,8 +94,8 @@ export const MainComposition: React.FC = () => {
           alignItems: "center",
           justifyContent: "center",
           background: "rgba(255, 255, 255, 0.94)",
-          border: "2px solid rgba(0, 115, 161, 0.22)",
-          boxShadow: "0 14px 30px rgba(4, 21, 39, 0.18)",
+          border: "2px solid rgba(66, 133, 244, 0.26)",
+          boxShadow: "0 14px 30px rgba(11, 15, 25, 0.16)",
           borderRadius: "50%",
           width: 78,
           height: 78,

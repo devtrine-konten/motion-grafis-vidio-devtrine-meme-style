@@ -13,52 +13,64 @@ export const FONT = {
 };
 
 /**
- * Devtrine Studio EP.04 Palette — Official Perl & O'Reilly "Camel Book" Colors
- * (Perl Cerulean Teal #0073A1, Regex Sky #38BDF8, Unix Terminal Deep #041527, Camel Desert Gold #F59E0B).
+ * Devtrine Studio × Google Antigravity Theme Palette
+ * Ethereal cloud-white (#F5F8FF), obsidian midnight (#0B0F19 / #121826),
+ * Antigravity electric blue (#2563EB / #4285F4), sky cyan (#38BDF8),
+ * Gemini 4 Neon orange (#F97316), alert red (#EA4335 / #E11D48), and emerald (#10B981).
  */
 export const C = {
-  // Devtrine brand identity (for DevtrineMascot & logo)
+  // Devtrine mascot brand (preserved)
   cyan: "#0CC0DF",
   cyanLight: "#5EE1E6",
   cyanPale: "#D9F7F9",
 
-  // Official Perl Programming Language & Camel Book Palette
-  perlDeep: "#041527",     // Deep Unix terminal midnight
-  perlTeal: "#0073A1",     // Official O'Reilly "Programming Perl" Camel Book cerulean teal
-  perlBlue: "#0284C7",     // Vibrant Perl cyan-blue
-  perlSky: "#38BDF8",      // Electric regex sky blue
-  perlIce: "#E0F2FE",      // Pale ice blue tint
-  camelGold: "#F59E0B",    // Iconic Perl Camel mascot desert amber/gold
-  camelDark: "#B45309",    // Deep desert bronze
-  camelSand: "#FEF3C7",    // Warm desert oasis sand
+  // Google Antigravity Core Tokens
+  agDeep: "#0B0F19",
+  agSurface: "#121826",
+  agBlue: "#2563EB",
+  agBlueBright: "#4285F4",
+  agSky: "#38BDF8",
+  agIce: "#DBEAFE",
+  agNeon: "#F97316",
+  agAmber: "#FBBC05",
+  agRed: "#EA4335",
+  agGreen: "#34A853",
 
-  // Compatibility aliases used by shared components
-  luaDeep: "#041527",
-  luaNavy: "#0073A1",
-  luaBlue: "#0284C7",
+  // Remapped shared studio aliases so all components inherit Antigravity colors
+  perlDeep: "#0B0F19",
+  perlTeal: "#2563EB",
+  perlBlue: "#4285F4",
+  perlSky: "#38BDF8",
+  perlIce: "#DBEAFE",
+  camelGold: "#F97316",
+  camelDark: "#C2410C",
+  camelSand: "#FFEDD5",
+  neonOrange: "#F97316",
+
+  luaDeep: "#0B0F19",
+  luaNavy: "#2563EB",
+  luaBlue: "#4285F4",
   luaSky: "#38BDF8",
-  luaIce: "#E0F2FE",
-  purple: "#0073A1",
-  purpleLight: "#E0F2FE",
+  luaIce: "#DBEAFE",
+  purple: "#2563EB",
+  purpleLight: "#DBEAFE",
 
-  // Crisp Unix Terminal & Blueprint Studio Neutrals
-  black: "#030D1A",
+  // Crisp Studio Neutrals & Functional Accents
+  black: "#0B0F19",
   charcoal: "#0F172A",
-  ink: "#091326",
+  ink: "#0F172A",
   slate: "#475569",
-  paper: "#F1F5F9",
-  paperGrid: "#DCE5F0",
-  white: "#F8FAFC",
-
-  // Functional Accents
-  yellow: "#F59E0B",
+  paper: "#F5F8FF",
+  paperGrid: "#DCE8FA",
+  white: "#FFFFFF",
+  yellow: "#F97316",
   red: "#E11D48",
   green: "#10B981",
   kraft: "#D4A373",
   sepia: "#EFECE6",
   sepiaDark: "#4B483F",
   sepiaInk: "#1B1A17",
-  sepiaRed: "#0073A1",
+  sepiaRed: "#2563EB",
 };
 
 export const W = 1080;

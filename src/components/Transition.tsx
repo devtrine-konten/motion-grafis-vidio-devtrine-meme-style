@@ -21,11 +21,11 @@ export const BlinkWipe: React.FC = () => {
   return (
     <AbsoluteFill style={{ pointerEvents: "none", zIndex: 85 }}>
       <svg width={W} height={H}>
-        <path d={`M0,0 H${W} V${lid - curve} Q${W / 2},${lid + curve} 0,${lid - curve} Z`} fill={C.cyan} />
-        <path d={`M0,${lid - curve} Q${W / 2},${lid + curve} ${W},${lid - curve}`} stroke={C.cyanLight} strokeWidth={28} fill="none" opacity={p > 0.02 ? 1 : 0} />
-        <path d={`M0,${H} H${W} V${H - lid + curve} Q${W / 2},${H - lid - curve} 0,${H - lid + curve} Z`} fill={C.cyan} />
-        <path d={`M0,${H - lid + curve} Q${W / 2},${H - lid - curve} ${W},${H - lid + curve}`} stroke={C.cyanLight} strokeWidth={28} fill="none" opacity={p > 0.02 ? 1 : 0} />
-        <circle cx={W / 2} cy={H / 2} r={150 * pupilScale} fill={C.charcoal} opacity={pupil} />
+        <path d={`M0,0 H${W} V${lid - curve} Q${W / 2},${lid + curve} 0,${lid - curve} Z`} fill={C.agBlue} />
+        <path d={`M0,${lid - curve} Q${W / 2},${lid + curve} ${W},${lid - curve}`} stroke={C.agSky} strokeWidth={28} fill="none" opacity={p > 0.02 ? 1 : 0} />
+        <path d={`M0,${H} H${W} V${H - lid + curve} Q${W / 2},${H - lid - curve} 0,${H - lid + curve} Z`} fill={C.agBlue} />
+        <path d={`M0,${H - lid + curve} Q${W / 2},${H - lid - curve} ${W},${H - lid + curve}`} stroke={C.agSky} strokeWidth={28} fill="none" opacity={p > 0.02 ? 1 : 0} />
+        <circle cx={W / 2} cy={H / 2} r={150 * pupilScale} fill={C.agDeep} opacity={pupil} />
       </svg>
     </AbsoluteFill>
   );

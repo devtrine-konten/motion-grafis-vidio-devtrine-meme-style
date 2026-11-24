@@ -1,16 +1,16 @@
 {
   "fps": 30,
   "scenes": [
-    { "id": "hook", "title": "Scene 01 — Bahasa Perl & Misteri Logo Onta", "duration": 279 },
-    { "id": "larryOrigin", "title": "Scene 02 — Larry Wall & Rilis 1987", "duration": 252 },
-    { "id": "textProblem", "title": "Scene 03 — Kesulitan Olah Teks & Laporan", "duration": 209 },
-    { "id": "makeOwnLang", "title": "Scene 04 — Kenapa Nggak Bikin Bahasa Sendiri?!", "duration": 121 },
-    { "id": "oldDevMeme", "title": "Scene 05 — Dev Zaman Dulu: Bikin Sendiri!", "duration": 186 },
-    { "id": "perlPowers", "title": "Scene 06 — Teks, Otomatisasi, Sysadmin & Web", "duration": 183 },
-    { "id": "enterpriseUsers", "title": "Scene 07 — Dipakai Amazon & Morgan Stanley", "duration": 144 },
-    { "id": "whyStrong", "title": "Scene 08 — Kuat, Fleksibel & Gabung Tools", "duration": 210 },
-    { "id": "camelBook", "title": "Scene 09 — Asal-Usul Maskot Onta 1991", "duration": 382 },
-    { "id": "programmerZoo", "title": "Scene 10 — Python Ular vs Perl Onta: Kebun Binatang!", "duration": 188 },
-    { "id": "closing", "title": "Scene 11 — Swiss Army Chainsaw & Closing CTA", "duration": 318 }
+    { "id": "hook", "title": "Scene 01 — Kuota AI Terasa Lebih Boros", "duration": 236 },
+    { "id": "neonLaunch", "title": "Scene 02 — Gemini 4 Neon & 1st Anniversary", "duration": 265 },
+    { "id": "crossModel", "title": "Scene 03 — Laporan Lintas Model & Idle Drain", "duration": 385 },
+    { "id": "idleReaction", "title": "Scene 04 — Kok Kuotanya Jalan Terus?!", "duration": 114 },
+    { "id": "cacheReveal", "title": "Scene 05 — Dugaan Teknis: Prompt Caching", "duration": 131 },
+    { "id": "cacheHit", "title": "Scene 06 — Cara Kerja Prompt Cache Hit", "duration": 327 },
+    { "id": "cacheMiss", "title": "Scene 07 — Cache Miss & Pembengkakan Token", "duration": 254 },
+    { "id": "officialFix", "title": "Scene 08 — Pengakuan Tim & Klaim Fix +22%", "duration": 290 },
+    { "id": "evidenceSummary", "title": "Scene 09 — Laporan Teknis + Pengakuan Tim", "duration": 184 },
+    { "id": "discussionCta", "title": "Scene 10 — Diskusi Transparansi Token AI", "duration": 214 },
+    { "id": "outro", "title": "Scene 11 — Follow Devtrine Studio", "duration": 141 }
   ]
 }

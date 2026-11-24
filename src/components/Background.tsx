@@ -5,7 +5,7 @@ import { C, H, W } from "../theme";
 export type BgVariant = "voxPaper" | "dotMatrix" | "luaNight" | "noir" | "luaBlue" | "light" | "dark" | "blueprint";
 
 /**
- * Clean Visual Desk Props (Zero background text clutter, solid flat shapes).
+ * Clean Visual Desk Props styled in Google Antigravity Blue & Sky accents.
  */
 const DeskPropsOverlay: React.FC<{
   frame: number;
@@ -25,7 +25,7 @@ const DeskPropsOverlay: React.FC<{
       <path
         d={`M -120,${360 + shiftY * 2} C ${340 + shiftX * 4},580 ${720 - shiftX * 3},220 ${W + 140},${420 - shiftY * 2}`}
         fill="none"
-        stroke={dark ? "rgba(56,189,248,0.10)" : "rgba(0,115,161,0.10)"}
+        stroke={dark ? "rgba(56,189,248,0.12)" : "rgba(66,133,244,0.12)"}
         strokeWidth={7}
         strokeDasharray="22 14"
         strokeDashoffset={-frame * 1.2}
@@ -33,38 +33,38 @@ const DeskPropsOverlay: React.FC<{
       <path
         d={`M -80,${1500 - shiftY * 2} Q ${480 - shiftX * 3},1160 ${W + 120},${1620 + shiftY * 2}`}
         fill="none"
-        stroke={dark ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.15)"}
+        stroke={dark ? "rgba(66,133,244,0.14)" : "rgba(56,189,248,0.16)"}
         strokeWidth={6}
       />
 
-      {/* Top-Left Pen Silhouette (solid flat) */}
+      {/* Top-Left Stylus Pen Silhouette (Antigravity Blue Accent) */}
       <g
         transform={`translate(${110 + shiftX}, ${95 + shiftY}) rotate(-32)`}
-        opacity={dark ? 0.22 : 0.35}
+        opacity={dark ? 0.25 : 0.38}
       >
-        <rect x={-180} y={-14} width={320} height={28} rx={14} fill={C.perlDeep} />
-        <rect x={60} y={-14} width={45} height={28} fill={C.camelGold} />
+        <rect x={-180} y={-14} width={320} height={28} rx={14} fill={C.agDeep} />
+        <rect x={60} y={-14} width={45} height={28} fill={C.agBlueBright} />
         <polygon points="140,-12 185,0 140,12" fill="#94A3B8" />
       </g>
 
-      {/* Top-Right Torn Sand Paper Scrap (solid flat) */}
+      {/* Top-Right Torn Ice-Blue Note Scrap */}
       <g
         transform={`translate(${W - 180 - shiftX * 0.8}, ${105 + shiftY * 0.8}) rotate(12)`}
-        opacity={dark ? 0.35 : 0.88}
+        opacity={dark ? 0.3 : 0.88}
       >
         <path
           d="M -110,-150 L 210,-150 L 210,155 L 40,170 L -25,142 L -85,155 L -120,110 L -115,20 Z"
-          fill="#FDE68A"
+          fill="#DBEAFE"
         />
         <path
           d="M -110,-150 L 210,-150 L 210,155 L 40,170 L -25,142 L -85,155 L -120,110 L -115,20 Z"
           fill="none"
-          stroke="rgba(180,83,9,0.30)"
+          stroke="rgba(37,99,235,0.24)"
           strokeWidth={3}
         />
       </g>
 
-      {/* Bottom-Left Metallic Wire Paperclip (solid flat) */}
+      {/* Bottom-Left Metallic Wire Paperclip */}
       <g
         transform={`translate(${135 + shiftX * 1.1}, ${1490 + shiftY * 1.1}) rotate(-36)`}
         opacity={dark ? 0.45 : 0.82}
@@ -72,14 +72,14 @@ const DeskPropsOverlay: React.FC<{
         <path
           d="M -45,10 L 55,10 A 24,24 0 0 1 55,58 L -65,58 A 32,32 0 0 1 -65,-6 L 42,-6 A 16,16 0 0 1 42,26 L -35,26"
           fill="none"
-          stroke={dark ? "#94A3B8" : C.perlTeal}
+          stroke={dark ? "#94A3B8" : C.agBlue}
           strokeWidth={6.5}
           strokeLinecap="round"
         />
         <path
           d="M -45,10 L 55,10 A 24,24 0 0 1 55,58 L -65,58 A 32,32 0 0 1 -65,-6 L 42,-6 A 16,16 0 0 1 42,26 L -35,26"
           fill="none"
-          stroke="#E0F2FE"
+          stroke="#DBEAFE"
           strokeWidth={2}
           strokeLinecap="round"
         />
@@ -90,8 +90,8 @@ const DeskPropsOverlay: React.FC<{
 
 const DashedTrajectoryArcs: React.FC<{ frame: number; color?: string; accentColor?: string }> = ({
   frame,
-  color = "rgba(0, 115, 161, 0.26)",
-  accentColor = "rgba(245, 158, 11, 0.28)",
+  color = "rgba(37, 99, 235, 0.24)",
+  accentColor = "rgba(56, 189, 248, 0.26)",
 }) => {
   const dashOffset = -frame * 1.5;
   return (
@@ -130,22 +130,31 @@ export const Background: React.FC<{
     const gx = (frame * 0.35 * drift) % 80;
     const gy = (-frame * 0.35 * drift) % 80;
     return (
-      <AbsoluteFill
-        style={{
-          backgroundColor: C.paper,
-        }}
-      >
+      <AbsoluteFill style={{ backgroundColor: C.paper }}>
+        {/* Soft Antigravity Sky Liftoff Glow */}
+        <div
+          style={{
+            position: "absolute",
+            left: -140,
+            top: -120,
+            width: 820,
+            height: 820,
+            borderRadius: "50%",
+            background: "radial-gradient(circle, rgba(66,133,244,0.14) 0%, transparent 68%)",
+            pointerEvents: "none",
+          }}
+        />
         <AbsoluteFill
           style={{
             backgroundImage:
-              "linear-gradient(rgba(0,115,161,0.065) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(0,115,161,0.065) 1.5px, transparent 1.5px)",
+              "linear-gradient(rgba(66,133,244,0.065) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(66,133,244,0.065) 1.5px, transparent 1.5px)",
             backgroundSize: "80px 80px",
             backgroundPosition: `${gx}px ${gy}px`,
           }}
         />
         <AbsoluteFill
           style={{
-            backgroundImage: "radial-gradient(rgba(0,115,161,0.22) 2.5px, transparent 2.5px)",
+            backgroundImage: "radial-gradient(rgba(37,99,235,0.22) 2.5px, transparent 2.5px)",
             backgroundSize: "80px 80px",
             backgroundPosition: `${gx - 1.5}px ${gy - 1.5}px`,
           }}
@@ -160,14 +169,22 @@ export const Background: React.FC<{
 
   if (variant === "dotMatrix" || variant === "luaBlue" || variant === "noir") {
     return (
-      <AbsoluteFill
-        style={{
-          backgroundColor: "#EEF5FA",
-        }}
-      >
+      <AbsoluteFill style={{ backgroundColor: "#EDF4FF" }}>
+        <div
+          style={{
+            position: "absolute",
+            right: -120,
+            top: 80,
+            width: 720,
+            height: 720,
+            borderRadius: "50%",
+            background: "radial-gradient(circle, rgba(56,189,248,0.14) 0%, transparent 68%)",
+            pointerEvents: "none",
+          }}
+        />
         <AbsoluteFill
           style={{
-            backgroundImage: "radial-gradient(rgba(0, 115, 161, 0.17) 2px, transparent 2px)",
+            backgroundImage: "radial-gradient(rgba(66, 133, 244, 0.18) 2px, transparent 2px)",
             backgroundSize: "30px 30px",
             backgroundPosition: `${frame * 0.25 * drift}px ${-frame * 0.25 * drift}px`,
           }}
@@ -183,22 +200,32 @@ export const Background: React.FC<{
   const gx = (frame * 0.35 * drift) % 80;
   const gy = (-frame * 0.35 * drift) % 80;
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: C.perlDeep,
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: C.agDeep }}>
+      {/* Soft Centered Antigravity Blue Radial Halo */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "40%",
+          width: 880,
+          height: 880,
+          transform: "translate(-50%, -50%)",
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(37,99,235,0.20) 0%, transparent 66%)",
+          pointerEvents: "none",
+        }}
+      />
       <AbsoluteFill
         style={{
           backgroundImage:
-            "linear-gradient(rgba(56,189,248,0.065) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(56,189,248,0.065) 1.5px, transparent 1.5px)",
+            "linear-gradient(rgba(96,165,250,0.075) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(96,165,250,0.075) 1.5px, transparent 1.5px)",
           backgroundSize: "80px 80px",
           backgroundPosition: `${gx}px ${gy}px`,
         }}
       />
       <AbsoluteFill
         style={{
-          backgroundImage: "radial-gradient(rgba(245,158,11,0.18) 2px, transparent 2px)",
+          backgroundImage: "radial-gradient(rgba(56,189,248,0.18) 2px, transparent 2px)",
           backgroundSize: "80px 80px",
           backgroundPosition: `${gx - 1}px ${gy - 1}px`,
         }}
@@ -219,7 +246,7 @@ export const Background: React.FC<{
         }}
       />
 
-      <DashedTrajectoryArcs frame={frame} color="rgba(56, 189, 248, 0.24)" accentColor="rgba(245, 158, 11, 0.26)" />
+      <DashedTrajectoryArcs frame={frame} color="rgba(96, 165, 250, 0.24)" accentColor="rgba(56, 189, 248, 0.26)" />
 
       <AbsoluteFill style={{ zIndex: 5 }}>{children}</AbsoluteFill>
     </AbsoluteFill>
