@@ -12,14 +12,17 @@ export type CaptionCue = {
 };
 
 /**
- * Clean Motion-Graphics Burn-In Subtitles (Space Grotesk + Google Antigravity Obsidian & Blue Highlight).
+ * Borderless Editorial Floating Subtitles in Devtrine Cyan + Pitch Black.
  */
-export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
+export const Subtitles: React.FC<{ cues: CaptionCue[]; tone?: "light" | "dark" }> = ({
+  cues,
+  tone = "dark",
+}) => {
   const frame = useCurrentFrame();
   const cue = cues.find((c) => frame >= c.from && frame < c.to);
   if (!cue) return null;
 
-  const enter = spr(frame, cue.from, { damping: 14, stiffness: 210 });
+  const enter = spr(frame, cue.from, { damping: 15, stiffness: 230 });
   const exit = lerp(frame, [cue.to - 5, cue.to], [1, 0]);
   const isSettled = Math.abs(1 - enter) < 0.002;
   const words = cue.text.split(" ");
@@ -28,19 +31,18 @@ export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
     Math.max(0, Math.floor(lerp(frame, [cue.from, Math.max(cue.from + 1, cue.to - 4)], [0, words.length]))),
   );
 
+  const isLight = tone === "light";
+
   return (
     <div
       style={{
         position: "absolute",
-        left: 60,
-        right: 60,
-        bottom: 245,
+        left: 68,
+        right: 68,
+        bottom: 185,
         display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        transform: isSettled
-          ? undefined
-          : `translateY(${Math.round((1 - enter) * 22)}px) scale(${(0.94 + enter * 0.06).toFixed(3)})`,
+        justifyContent: "center",
+        transform: isSettled ? undefined : `translateY(${Math.round((1 - enter) * 14)}px)`,
         opacity: exit,
         pointerEvents: "none",
         zIndex: 80,
@@ -48,19 +50,15 @@ export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
     >
       <div
         style={{
-          background: "rgba(11, 15, 25, 0.95)",
-          color: C.white,
-          fontFamily: FONT.display,
-          fontWeight: 700,
-          fontSize: 36,
-          lineHeight: 1.32,
-          letterSpacing: "-0.02em",
+          fontFamily: FONT.sans,
+          fontSize: 42,
+          lineHeight: 1.24,
+          letterSpacing: "-0.03em",
           textAlign: "center",
-          padding: "16px 30px",
-          borderRadius: 22,
-          border: "1.5px solid rgba(96, 165, 250, 0.38)",
-          boxShadow: "0 22px 48px rgba(11, 15, 25, 0.42)",
           maxWidth: 940,
+          textShadow: isLight
+            ? "0 2px 18px rgba(244, 242, 238, 0.92)"
+            : "0 4px 24px rgba(0, 0, 0, 0.9)",
         }}
       >
         {words.map((w, i) => {
@@ -69,29 +67,34 @@ export const Subtitles: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
           const isCurrent = i === activeIdx;
           const wPop = spr(frame, cue.from + i * 1.4, { damping: 16, stiffness: 260 });
           const wordSettled = Math.abs(1 - wPop) < 0.003;
+
+          const color = isLight
+            ? isHi
+              ? C.cyanDeep
+              : isCurrent
+                ? "#0B0B0B"
+                : "#1E2226"
+            : isHi
+              ? C.cyanLight
+              : isCurrent
+                ? "#FFFFFF"
+                : "rgba(247, 248, 249, 0.88)";
+
           return (
             <span
               key={i}
               style={{
                 display: "inline-block",
                 margin: "0 5px",
-                padding: isHi && isCurrent ? "1px 12px" : isHi ? "0 4px" : undefined,
-                borderRadius: isHi && isCurrent ? 10 : undefined,
-                background: isHi && isCurrent ? C.agBlue : undefined,
-                fontFamily: FONT.display,
-                fontWeight: isHi || isCurrent ? 800 : 700,
-                color: isHi
-                  ? isCurrent
-                    ? "#FFFFFF"
-                    : C.agSky
-                  : isCurrent
-                    ? "#93C5FD"
-                    : "rgba(255,255,255,0.92)",
+                fontFamily: FONT.sans,
+                fontWeight: isHi || isCurrent ? 800 : 500,
+                color,
+                opacity: frame >= cue.from + i * 1.1 ? 1 : 0.4,
                 transform: wordSettled
                   ? isCurrent
                     ? "translateY(-2px)"
                     : undefined
-                  : `translateY(${Math.round((1 - wPop) * 8)}px)`,
+                  : `translateY(${Math.round((1 - wPop) * 6)}px)`,
               }}
             >
               {w}

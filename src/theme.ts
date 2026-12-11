@@ -2,7 +2,7 @@ import { loadFont as loadInterTight } from "@remotion/google-fonts/InterTight";
 import { loadFont as loadSpaceGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
 
-const interTight = loadInterTight("normal", { weights: ["500", "600", "700", "800", "900"], subsets: ["latin"] });
+const interTight = loadInterTight("normal", { weights: ["400", "500", "600", "700", "800", "900"], subsets: ["latin"] });
 const spaceGrotesk = loadSpaceGrotesk("normal", { weights: ["500", "600", "700"], subsets: ["latin"] });
 const mono = loadMono("normal", { weights: ["500", "700", "800"], subsets: ["latin"] });
 
@@ -13,64 +13,101 @@ export const FONT = {
 };
 
 /**
- * Devtrine Studio × Google Antigravity Theme Palette
- * Ethereal cloud-white (#F5F8FF), obsidian midnight (#0B0F19 / #121826),
- * Antigravity electric blue (#2563EB / #4285F4), sky cyan (#38BDF8),
- * Gemini 4 Neon orange (#F97316), alert red (#EA4335 / #E11D48), and emerald (#10B981).
+ * Devtrine Studio Editorial Palette:
+ * Devtrine Logo Cyan (#0CC0DF / #5EE1E6 / #0891B2), Pitch Black (#070707),
+ * and Crisp Editorial Light Paper (#F4F2EE / #EAECEB).
  */
 export const C = {
-  // Devtrine mascot brand (preserved)
+  // Editorial Neutral Canvases & Inks
+  paperLight: "#F4F2EE",
+  paperStone: "#EAECEB",
+  obsidian: "#070707",
+  obsidianSoft: "#111417",
+  inkLight: "#0B0B0B",
+  inkDark: "#F7F8F9",
+  mutedLight: "#5F666C",
+  mutedDark: "#8B949E",
+  hairlineLight: "rgba(11, 11, 11, 0.14)",
+  hairlineDark: "rgba(255, 255, 255, 0.15)",
+
+  // Devtrine Brand Cyan Triad
   cyan: "#0CC0DF",
   cyanLight: "#5EE1E6",
+  cyanDeep: "#0891B2",
   cyanPale: "#D9F7F9",
+  cyanSoft: "rgba(12, 192, 223, 0.16)",
+  cyanGlow: "rgba(12, 192, 223, 0.32)",
 
-  // Google Antigravity Core Tokens
-  agDeep: "#0B0F19",
-  agSurface: "#121826",
-  agBlue: "#2563EB",
-  agBlueBright: "#4285F4",
-  agSky: "#38BDF8",
-  agIce: "#DBEAFE",
-  agNeon: "#F97316",
-  agAmber: "#FBBC05",
-  agRed: "#EA4335",
-  agGreen: "#34A853",
+  // Dedicated alert color (only for disconnect / thermal warm start)
+  alert: "#EF4444",
 
-  // Remapped shared studio aliases so all components inherit Antigravity colors
-  perlDeep: "#0B0F19",
-  perlTeal: "#2563EB",
-  perlBlue: "#4285F4",
-  perlSky: "#38BDF8",
-  perlIce: "#DBEAFE",
-  camelGold: "#F97316",
-  camelDark: "#C2410C",
-  camelSand: "#FFEDD5",
-  neonOrange: "#F97316",
+  // Aliases mapped cleanly to Devtrine Cyan + Pitch Black
+  crimson: "#0CC0DF",
+  crimsonBright: "#5EE1E6",
+  crimsonSoft: "rgba(12, 192, 223, 0.16)",
 
-  luaDeep: "#0B0F19",
-  luaNavy: "#2563EB",
-  luaBlue: "#4285F4",
-  luaSky: "#38BDF8",
-  luaIce: "#DBEAFE",
-  purple: "#2563EB",
-  purpleLight: "#DBEAFE",
+  ghDark: "#070707",
+  ghSurface: "#111417",
+  ghSurface2: "#181C20",
+  ghBorder: "rgba(255, 255, 255, 0.15)",
+  ghPaper: "#F4F2EE",
+  ghGrid: "rgba(11, 11, 11, 0.14)",
+  ghGreen: "#0B0B0B",
+  ghGreenBright: "#0CC0DF",
+  ghGreenSoft: "#0CC0DF",
+  ghPurple: "#0CC0DF",
+  ghPurpleBright: "#5EE1E6",
+  ghPurpleIce: "#F4F2EE",
+  ghGold: "#0CC0DF",
+  ghGoldLight: "#5EE1E6",
+  ghBlue: "#0B0B0B",
+  ghSky: "#F7F8F9",
+  ghCoral: "#0CC0DF",
 
-  // Crisp Studio Neutrals & Functional Accents
-  black: "#0B0F19",
-  charcoal: "#0F172A",
-  ink: "#0F172A",
-  slate: "#475569",
-  paper: "#F5F8FF",
-  paperGrid: "#DCE8FA",
+  agDeep: "#070707",
+  agSurface: "#111417",
+  agBlue: "#0CC0DF",
+  agBlueBright: "#5EE1E6",
+  agSky: "#F7F8F9",
+  agIce: "#F4F2EE",
+  agNeon: "#0CC0DF",
+  agAmber: "#5EE1E6",
+  agRed: "#0CC0DF",
+  agGreen: "#0CC0DF",
+
+  perlDeep: "#070707",
+  perlTeal: "#0CC0DF",
+  perlBlue: "#5EE1E6",
+  perlSky: "#F7F8F9",
+  perlIce: "#F4F2EE",
+  camelGold: "#0CC0DF",
+  camelDark: "#0891B2",
+  camelSand: "#F4F2EE",
+  neonOrange: "#0CC0DF",
+
+  luaDeep: "#070707",
+  luaNavy: "#0CC0DF",
+  luaBlue: "#5EE1E6",
+  luaSky: "#F7F8F9",
+  luaIce: "#F4F2EE",
+  purple: "#0CC0DF",
+  purpleLight: "#F4F2EE",
+
+  black: "#070707",
+  charcoal: "#0B0B0B",
+  ink: "#0B0B0B",
+  slate: "#5F666C",
+  paper: "#F4F2EE",
+  paperGrid: "rgba(11, 11, 11, 0.14)",
   white: "#FFFFFF",
-  yellow: "#F97316",
-  red: "#E11D48",
-  green: "#10B981",
-  kraft: "#D4A373",
-  sepia: "#EFECE6",
-  sepiaDark: "#4B483F",
-  sepiaInk: "#1B1A17",
-  sepiaRed: "#2563EB",
+  yellow: "#5EE1E6",
+  red: "#0CC0DF",
+  green: "#0CC0DF",
+  kraft: "#EAECEB",
+  sepia: "#F4F2EE",
+  sepiaDark: "#5F666C",
+  sepiaInk: "#0B0B0B",
+  sepiaRed: "#0891B2",
 };
 
 export const W = 1080;

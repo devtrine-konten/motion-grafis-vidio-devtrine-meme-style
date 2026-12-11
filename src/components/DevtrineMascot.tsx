@@ -236,7 +236,7 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
           {top > 0.001 && <path d={`M-90,-90 L90,-90 L90,${yT} Q0,${yT + 16 * (1 - top)} -90,${yT} Z`} fill={C.cyanLight} />}
           {bottom > 0.001 && <path d={`M-90,90 L90,90 L90,${yB} Q0,${yB - 34} -90,${yB} Z`} fill={C.cyanLight} />}
         </g>
-        {closed && <path d="M-44,12 Q0,-34 44,12" fill="none" stroke={C.charcoal} strokeWidth={11} strokeLinecap="round" />}
+        {closed && <path d="M-44,12 Q0,-34 44,12" fill="none" stroke={C.charcoal} strokeWidth={7} strokeLinecap="round" />}
 
         {/* Blush cheeks (proud / happy / amazed) */}
         {(blush || expression === "proud") && (
@@ -252,7 +252,7 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
             d={`M-44,${-126 + (brow.y ?? 0) + brow.l} Q0,${-126 + (brow.y ?? 0) - brow.arch} 44,${-126 + (brow.y ?? 0) + brow.r}`}
             fill="none"
             stroke={C.charcoal}
-            strokeWidth={11}
+            strokeWidth={7}
             strokeLinecap="round"
           />
         )}
@@ -260,9 +260,9 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
         {/* Deal-With-It / Cool Meme Sunglasses */}
         {(sunglasses || expression === "cool") && (
           <g transform={`translate(0, -10) rotate(${Math.sin(frame * 0.12) * 2})`}>
-            <line x1={-96} y1={-12} x2={96} y2={-12} stroke="#111111" strokeWidth={10} strokeLinecap="round" />
-            <polygon points="-82,-12 -8,-12 -16,28 -72,28" fill="#111111" stroke={C.white} strokeWidth={3} />
-            <polygon points="8,-12 82,-12 72,28 16,28" fill="#111111" stroke={C.white} strokeWidth={3} />
+            <line x1={-96} y1={-12} x2={96} y2={-12} stroke="#111111" strokeWidth={6} strokeLinecap="round" />
+            <polygon points="-82,-12 -8,-12 -16,28 -72,28" fill="#111111" stroke={C.white} strokeWidth={1.5} />
+            <polygon points="8,-12 82,-12 72,28 16,28" fill="#111111" stroke={C.white} strokeWidth={1.5} />
             <line x1={-62} y1={-4} x2={-46} y2={20} stroke={C.cyanLight} strokeWidth={5} strokeLinecap="round" />
             <line x1={26} y1={-4} x2={42} y2={20} stroke={C.cyanLight} strokeWidth={5} strokeLinecap="round" />
           </g>
@@ -271,24 +271,24 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
         {/* Coding Ninja Headband */}
         {headband && (
           <g transform="translate(0, -82)">
-            <path d="M-84,0 Q0,-18 84,0 L80,20 Q0,4 -80,20 Z" fill={C.red} stroke={C.charcoal} strokeWidth={5} />
+            <path d="M-84,0 Q0,-18 84,0 L80,20 Q0,4 -80,20 Z" fill={C.red} stroke={C.charcoal} strokeWidth={2.5} />
             <path
               d={`M80,8 Q${115 + Math.sin(frame * 0.3) * 10},${-10 + Math.cos(frame * 0.3) * 12} 135,12`}
               fill="none"
               stroke={C.red}
-              strokeWidth={12}
+              strokeWidth={8}
               strokeLinecap="round"
             />
-            <rect x={-26} y={-4} width={52} height={18} rx={4} fill={C.yellow} stroke={C.charcoal} strokeWidth={3.5} />
+            <rect x={-26} y={-4} width={52} height={18} rx={4} fill={C.yellow} stroke={C.charcoal} strokeWidth={2} />
           </g>
         )}
 
         {/* Safety Engineer Helmet (for Rust Memory Safety) */}
         {helmet && (
           <g transform="translate(0, -90)">
-            <path d="M-76,10 A76,68 0 0 1 76,10 Z" fill={C.yellow} stroke={C.charcoal} strokeWidth={6} />
-            <rect x={-92} y={4} width={184} height={16} rx={8} fill={C.yellow} stroke={C.charcoal} strokeWidth={5} />
-            <rect x={-18} y={-54} width={36} height={58} rx={6} fill="#FF9F1C" stroke={C.charcoal} strokeWidth={4} />
+            <path d="M-76,10 A76,68 0 0 1 76,10 Z" fill={C.yellow} stroke={C.charcoal} strokeWidth={3} />
+            <rect x={-92} y={4} width={184} height={16} rx={8} fill={C.yellow} stroke={C.charcoal} strokeWidth={2.5} />
+            <rect x={-18} y={-54} width={36} height={58} rx={6} fill="#FF9F1C" stroke={C.charcoal} strokeWidth={2.5} />
           </g>
         )}
 
@@ -308,10 +308,10 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
               d="M0,-48 L44,-30 L44,10 C44,42 0,62 0,62 C0,62 -44,42 -44,10 L-44,-30 Z"
               fill={C.cyan}
               stroke={C.charcoal}
-              strokeWidth={7}
+              strokeWidth={3.5}
               strokeLinejoin="round"
             />
-            <path d="M-16,4 L-4,18 L20,-10" fill="none" stroke={C.white} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M-16,4 L-4,18 L20,-10" fill="none" stroke={C.white} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )}
 
@@ -353,7 +353,7 @@ export const DevtrineMascot: React.FC<MascotProps> = ({
                 transform={`translate(${i ? -112 : 108}, ${-84 + t * 70}) scale(${1.2 - t * 0.4})`}
                 fill="#7FD8F0"
                 stroke={C.charcoal}
-                strokeWidth={3}
+                strokeWidth={2}
                 opacity={sweat * (1 - t)}
               />
             );

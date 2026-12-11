@@ -6,7 +6,7 @@ import { MainComposition, TOTAL_FRAMES } from "./Composition";
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
-      id="DevtrineAntigravityTokens"
+      id="DevtrineGithub2026Recap"
       component={MainComposition}
       durationInFrames={TOTAL_FRAMES}
       fps={30}

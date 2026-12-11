@@ -43,7 +43,7 @@ export const IconFlame: React.FC<IconProps> = ({ size = 24, color = C.red, style
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -77,7 +77,7 @@ export const IconRocket: React.FC<IconProps> = ({ size = 24, color = C.cyan, sty
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -97,7 +97,7 @@ export const IconCoffee: React.FC<IconProps> = ({ size = 24, color = C.yellow, s
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -118,7 +118,7 @@ export const IconScroll: React.FC<IconProps> = ({ size = 24, color = C.charcoal,
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -140,7 +140,7 @@ export const IconCode: React.FC<IconProps> = ({ size = 24, color = C.green, styl
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.6}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -158,7 +158,7 @@ export const IconUser: React.FC<IconProps> = ({ size = 24, color = C.charcoal, s
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -176,7 +176,7 @@ export const IconArrowRight: React.FC<IconProps> = ({ size = 24, color = C.charc
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={3}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -194,7 +194,7 @@ export const IconMonitor: React.FC<IconProps> = ({ size = 24, color = C.charcoal
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -213,13 +213,13 @@ export const IconLaptop: React.FC<IconProps> = ({ size = 24, color = C.charcoal,
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
   >
     <path d="M3 6h18a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
-    <path d="M1 18h22" strokeWidth={3} />
+    <path d="M1 18h22" strokeWidth={1.6} />
   </svg>
 );
 
@@ -231,7 +231,7 @@ export const IconHandshake: React.FC<IconProps> = ({ size = 24, color = C.green,
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -265,7 +265,7 @@ export const IconMegaphone: React.FC<IconProps> = ({ size = 24, color = C.red, s
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -283,7 +283,7 @@ export const IconSkull: React.FC<IconProps> = ({ size = 24, color = C.charcoal, 
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -303,7 +303,7 @@ export const IconDrum: React.FC<IconProps> = ({ size = 24, color = C.yellow, sty
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -323,13 +323,13 @@ export const IconSmartphone: React.FC<IconProps> = ({ size = 24, color = C.cyan,
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
   >
     <rect x="5" y="2" width="14" height="20" rx="3" />
-    <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth={3} />
+    <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth={1.6} />
   </svg>
 );
 
@@ -341,7 +341,7 @@ export const IconMail: React.FC<IconProps> = ({ size = 24, color = C.cyan, style
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -359,7 +359,7 @@ export const IconXCircle: React.FC<IconProps> = ({ size = 24, color = C.red, sty
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.4}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -378,7 +378,7 @@ export const IconCheck: React.FC<IconProps> = ({ size = 24, color = C.green, sty
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={3}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -395,7 +395,7 @@ export const IconUserPlus: React.FC<IconProps> = ({ size = 24, color = C.charcoa
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={2.6}
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
@@ -415,7 +415,7 @@ export const IconPlus: React.FC<IconProps> = ({ size = 24, color = C.charcoal, s
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
-    strokeWidth={3}
+    strokeWidth={1.6}
     strokeLinecap="round"
     style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}
   >
@@ -438,14 +438,14 @@ export const IconStar: React.FC<IconProps> = ({ size = 24, color = C.yellow, sty
 );
 
 /** Shield icon */
-export const IconShield: React.FC<IconProps> = ({ size = 24, color = C.green, strokeWidth = 2.4, style }) => (
+export const IconShield: React.FC<IconProps> = ({ size = 24, color = C.green, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill={color} fillOpacity={0.2} />
   </svg>
 );
 
 /** Gear / Rust Cog icon */
-export const IconGear: React.FC<IconProps> = ({ size = 24, color = "#FF6B35", strokeWidth = 2.4, style }) => (
+export const IconGear: React.FC<IconProps> = ({ size = 24, color = "#FF6B35", strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <circle cx="12" cy="12" r="3" />
     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
@@ -453,7 +453,7 @@ export const IconGear: React.FC<IconProps> = ({ size = 24, color = "#FF6B35", st
 );
 
 /** Alert Triangle icon */
-export const IconAlert: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 2.4, style }) => (
+export const IconAlert: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" fill={color} fillOpacity={0.2} />
     <line x1="12" y1="9" x2="12" y2="13" />
@@ -462,7 +462,7 @@ export const IconAlert: React.FC<IconProps> = ({ size = 24, color = C.red, strok
 );
 
 /** Unlocked Padlock icon */
-export const IconUnlock: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 2.4, style }) => (
+export const IconUnlock: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill={color} fillOpacity={0.2} />
     <path d="M7 11V7a5 5 0 0 1 9.9-1" />
@@ -470,7 +470,7 @@ export const IconUnlock: React.FC<IconProps> = ({ size = 24, color = C.red, stro
 );
 
 /** Bug icon */
-export const IconBug: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 2.4, style }) => (
+export const IconBug: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <rect x="8" y="6" width="8" height="14" rx="4" fill={color} fillOpacity={0.25} />
     <path d="m19 7-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M8 13H4M10 4l-1-2M14 4l1-2" />
@@ -478,7 +478,7 @@ export const IconBug: React.FC<IconProps> = ({ size = 24, color = C.red, strokeW
 );
 
 /** Box / Package icon */
-export const IconBox: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 2.4, style }) => (
+export const IconBox: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" fill={color} fillOpacity={0.18} />
     <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
@@ -486,7 +486,7 @@ export const IconBox: React.FC<IconProps> = ({ size = 24, color = C.charcoal, st
 );
 
 /** Search / Magnifier icon */
-export const IconSearch: React.FC<IconProps> = ({ size = 24, color = C.cyanLight, strokeWidth = 2.6, style }) => (
+export const IconSearch: React.FC<IconProps> = ({ size = 24, color = C.cyanLight, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <circle cx="11" cy="11" r="8" />
     <path d="m21 21-4.3-4.3" />
@@ -502,7 +502,7 @@ export const IconPause: React.FC<IconProps> = ({ size = 24, color = C.red, style
 );
 
 /** Ban / Prohibited icon */
-export const IconBan: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 2.6, style }) => (
+export const IconBan: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <circle cx="12" cy="12" r="10" />
     <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
@@ -510,7 +510,7 @@ export const IconBan: React.FC<IconProps> = ({ size = 24, color = C.red, strokeW
 );
 
 /** Trend Up Chart icon */
-export const IconTrendUp: React.FC<IconProps> = ({ size = 24, color = C.green, strokeWidth = 2.6, style }) => (
+export const IconTrendUp: React.FC<IconProps> = ({ size = 24, color = C.green, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
     <polyline points="16 7 22 7 22 13" />
@@ -518,14 +518,14 @@ export const IconTrendUp: React.FC<IconProps> = ({ size = 24, color = C.green, s
 );
 
 /** Wrench / Tools icon */
-export const IconWrench: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 2.4, style }) => (
+export const IconWrench: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
   </svg>
 );
 
 /** Server Rack icon */
-export const IconServer: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 2.4, style }) => (
+export const IconServer: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
     <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
@@ -535,7 +535,7 @@ export const IconServer: React.FC<IconProps> = ({ size = 24, color = C.charcoal,
 );
 
 /** Terminal / OS icon */
-export const IconTerminal: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 2.4, style }) => (
+export const IconTerminal: React.FC<IconProps> = ({ size = 24, color = C.charcoal, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <rect x="2" y="4" width="20" height="16" rx="2" />
     <polyline points="6 10 10 13 6 16" />
@@ -544,7 +544,7 @@ export const IconTerminal: React.FC<IconProps> = ({ size = 24, color = C.charcoa
 );
 
 /** File / Document icon */
-export const IconFile: React.FC<IconProps> = ({ size = 24, color = C.cyanLight, strokeWidth = 2.4, style }) => (
+export const IconFile: React.FC<IconProps> = ({ size = 24, color = C.cyanLight, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
     <polyline points="14 2 14 8 20 8" />
@@ -552,14 +552,14 @@ export const IconFile: React.FC<IconProps> = ({ size = 24, color = C.cyanLight, 
 );
 
 /** Crown / Owner icon */
-export const IconCrown: React.FC<IconProps> = ({ size = 24, color = C.yellow, strokeWidth = 2.2, style }) => (
+export const IconCrown: React.FC<IconProps> = ({ size = 24, color = C.yellow, strokeWidth = 1.5, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={color} stroke={C.charcoal} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
   </svg>
 );
 
 /** Clock / Waiting icon */
-export const IconClock: React.FC<IconProps> = ({ size = 24, color = C.cyanLight, strokeWidth = 2.4, style }) => (
+export const IconClock: React.FC<IconProps> = ({ size = 24, color = C.cyanLight, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <circle cx="12" cy="12" r="10" />
     <polyline points="12 6 12 12 16 14" />
@@ -567,7 +567,7 @@ export const IconClock: React.FC<IconProps> = ({ size = 24, color = C.cyanLight,
 );
 
 /** Help Question Circle icon */
-export const IconHelp: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 2.4, style }) => (
+export const IconHelp: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <circle cx="12" cy="12" r="10" fill={color} fillOpacity={0.14} />
     <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
@@ -576,14 +576,14 @@ export const IconHelp: React.FC<IconProps> = ({ size = 24, color = C.red, stroke
 );
 
 /** Crescent Moon icon (for Lua = Bulan) */
-export const IconMoon: React.FC<IconProps> = ({ size = 24, color = C.luaSky, strokeWidth = 2.2, style }) => (
+export const IconMoon: React.FC<IconProps> = ({ size = 24, color = C.luaSky, strokeWidth = 1.5, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={color} fillOpacity={0.22} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
   </svg>
 );
 
 /** Gamepad / Controller icon */
-export const IconGamepad: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.3, style }) => (
+export const IconGamepad: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.5, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <rect x="2" y="6" width="20" height="12" rx="4" fill={color} fillOpacity={0.14} />
     <line x1="6" y1="12" x2="10" y2="12" />
@@ -594,7 +594,7 @@ export const IconGamepad: React.FC<IconProps> = ({ size = 24, color = C.luaBlue,
 );
 
 /** Map Pin icon (for PUC-Rio / Brasil) */
-export const IconMapPin: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.4, style }) => (
+export const IconMapPin: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" fill={color} fillOpacity={0.2} />
     <circle cx="12" cy="10" r="3" />
@@ -602,7 +602,7 @@ export const IconMapPin: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, 
 );
 
 /** Globe icon */
-export const IconGlobe: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.2, style }) => (
+export const IconGlobe: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.5, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <circle cx="12" cy="12" r="10" />
     <line x1="2" y1="12" x2="22" y2="12" />
@@ -611,7 +611,7 @@ export const IconGlobe: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, s
 );
 
 /** Feather / Lightweight icon */
-export const IconFeather: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.4, style }) => (
+export const IconFeather: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" fill={color} fillOpacity={0.15} />
     <line x1="16" y1="8" x2="2" y2="22" />
@@ -620,7 +620,7 @@ export const IconFeather: React.FC<IconProps> = ({ size = 24, color = C.luaBlue,
 );
 
 /** Plug / Embeddable icon */
-export const IconPlug: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.4, style }) => (
+export const IconPlug: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M12 22v-5" />
     <path d="M9 8V2" />
@@ -630,7 +630,7 @@ export const IconPlug: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, st
 );
 
 /** Layers / Flexible Modules icon */
-export const IconLayers: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.4, style }) => (
+export const IconLayers: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <polygon points="12 2 2 7 12 12 22 7 12 2" fill={color} fillOpacity={0.2} />
     <polyline points="2 17 12 22 22 17" />
@@ -639,7 +639,7 @@ export const IconLayers: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, 
 );
 
 /** Users / Team icon */
-export const IconUsers: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.4, style }) => (
+export const IconUsers: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
     <circle cx="9" cy="7" r="4" fill={color} fillOpacity={0.15} />
@@ -649,14 +649,14 @@ export const IconUsers: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, s
 );
 
 /** Book / Dictionary icon */
-export const IconBook: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 2.4, style }) => (
+export const IconBook: React.FC<IconProps> = ({ size = 24, color = C.luaBlue, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" fill={color} fillOpacity={0.14} />
   </svg>
 );
 
 /** Target / NPC Chase icon */
-export const IconTarget: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 2.4, style }) => (
+export const IconTarget: React.FC<IconProps> = ({ size = 24, color = C.red, strokeWidth = 1.6, style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, ...style }}>
     <circle cx="12" cy="12" r="10" />
     <circle cx="12" cy="12" r="6" />

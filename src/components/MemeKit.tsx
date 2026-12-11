@@ -1,9 +1,9 @@
 import React from "react";
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { C, FONT } from "../theme";
-import { lerp, spr } from "../lib/anim";
+import { floatY, lerp, spr } from "../lib/anim";
 
-/** Outlined meme impact text (for optional standalone overlays like Buff Doge vs Cheems). */
+/** Clean editorial impact text (stroke disabled by default). */
 export const MemeText: React.FC<{
   text: string;
   size?: number;
@@ -11,19 +11,22 @@ export const MemeText: React.FC<{
   stroke?: number;
   rotate?: number;
   style?: React.CSSProperties;
-}> = ({ text, size = 38, color = C.white, stroke = 8, rotate = 0, style }) => (
+}> = ({ text, size = 38, color = C.white, stroke = 0, rotate = 0, style }) => (
   <div
     style={{
       fontFamily: FONT.sans,
       fontWeight: 900,
       fontSize: size,
-      lineHeight: 1.08,
-      letterSpacing: "-0.01em",
+      lineHeight: 1.05,
+      letterSpacing: "-0.03em",
       color,
       textAlign: "center",
-      WebkitTextStroke: `${stroke}px #050929`,
-      paintOrder: "stroke fill",
-      textShadow: `0 ${Math.round(stroke * 0.35)}px 0 #050929, 0 8px 18px rgba(0,0,0,0.38)`,
+      ...(stroke > 0
+        ? {
+            WebkitTextStroke: `${stroke}px ${C.obsidian}`,
+            paintOrder: "stroke fill",
+          }
+        : {}),
       transform: rotate ? `rotate(${rotate}deg)` : undefined,
       ...style,
     }}
@@ -33,9 +36,8 @@ export const MemeText: React.FC<{
 );
 
 /**
- * Pure Meme Sticker:
- * Sharp square/rectangular meme sticker (`borderRadius: 0` — kotak saja),
- * no Polaroid frame, no pushpin, no extra text/badge overlays.
+ * Editorial Meme Cutout Sticker:
+ * Zero borders, high-contrast monochrome editorial grade + optional Devtrine Cyan circle/dot accent + gentle live float.
  */
 export const MemeSticker: React.FC<{
   src: string;
@@ -48,30 +50,36 @@ export const MemeSticker: React.FC<{
   rotate?: number;
   rounded?: number;
   wobble?: boolean;
+  monochrome?: boolean;
+  backdropCircle?: boolean;
+  redDot?: boolean;
   zIndex?: number;
   fit?: "cover" | "contain";
 }> = ({
   src,
   x,
   y,
-  w = 270,
+  w = 240,
   h,
   at = 0,
   until,
   rotate = 0,
   rounded = 0,
-  wobble = true,
+  wobble = false,
+  monochrome = false,
+  backdropCircle = false,
+  redDot = false,
   zIndex = 24,
   fit = "cover",
 }) => {
   const frame = useCurrentFrame();
   if (frame < at) return null;
-  const pop = spr(frame, at, { damping: 11, stiffness: 220 });
+  const pop = spr(frame, at, { damping: 14, stiffness: 220 });
   const out = until !== undefined ? lerp(frame, [until - 5, until], [1, 0]) : 1;
   if (out <= 0) return null;
 
-  const tilt = rotate + (wobble ? Math.sin((frame - at) * 0.18) * 2.5 : 0);
-
+  const tilt = rotate + (wobble ? Math.sin((frame - at) * 0.14) * 1.6 : 0);
+  const fy = floatY(frame, 4, 0.09, at * 0.2);
   const boxH = h ?? w;
 
   return (
@@ -79,29 +87,69 @@ export const MemeSticker: React.FC<{
       style={{
         position: "absolute",
         left: Math.round(x - w / 2),
-        top: Math.round(y - boxH / 2),
+        top: Math.round(y - boxH / 2 + fy),
         width: w,
         height: boxH,
         transform: `scale(${(pop * out).toFixed(4)}) rotate(${tilt.toFixed(2)}deg)`,
-        borderRadius: rounded,
-        overflow: "hidden",
-        boxShadow: "0 18px 38px rgba(5, 9, 41, 0.30)",
         zIndex,
       }}
     >
-      <Img
-        src={staticFile(src)}
+      {backdropCircle && (
+        <div
+          style={{
+            position: "absolute",
+            width: Math.round(w * 0.84),
+            height: Math.round(w * 0.84),
+            borderRadius: "50%",
+            backgroundColor: C.cyan,
+            boxShadow: `0 0 42px ${C.cyanGlow}`,
+            left: -26,
+            top: -26,
+            zIndex: 0,
+          }}
+        />
+      )}
+      <div
         style={{
+          position: "relative",
           width: "100%",
           height: "100%",
-          objectFit: fit,
+          borderRadius: rounded,
+          overflow: "hidden",
+          boxShadow: "0 28px 60px rgba(0, 0, 0, 0.36)",
+          zIndex: 1,
         }}
-      />
+      >
+        <Img
+          src={staticFile(src)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: fit,
+            filter: monochrome ? "grayscale(100%) contrast(1.18)" : undefined,
+          }}
+        />
+      </div>
+      {redDot && (
+        <div
+          style={{
+            position: "absolute",
+            width: 18,
+            height: 18,
+            borderRadius: "50%",
+            backgroundColor: C.cyan,
+            boxShadow: `0 0 18px ${C.cyan}`,
+            right: -9,
+            bottom: -9,
+            zIndex: 2,
+          }}
+        />
+      )}
     </div>
   );
 };
 
-/** Wide showcase card with soft shadow and meme overlay captions. */
+/** Borderless wide showcase card with soft diffused shadow. */
 export const MemeBanner: React.FC<{
   src: string;
   x?: number;
@@ -114,10 +162,10 @@ export const MemeBanner: React.FC<{
   tag?: string;
   labels?: { text: string; x: number; y: number; at?: number; color?: string; size?: number; rotate?: number }[];
   zIndex?: number;
-}> = ({ src, x = 540, y = 780, w = 880, h = 440, at = 0, until, accent = C.luaNavy, tag, labels = [], zIndex = 15 }) => {
+}> = ({ src, x = 540, y = 780, w = 880, h = 440, at = 0, until, accent = C.cyan, tag, labels = [], zIndex = 15 }) => {
   const frame = useCurrentFrame();
   if (frame < at) return null;
-  const pop = spr(frame, at, { damping: 12, stiffness: 195 });
+  const pop = spr(frame, at, { damping: 14, stiffness: 200 });
   const out = until !== undefined ? lerp(frame, [until - 5, until], [1, 0]) : 1;
   if (out <= 0) return null;
 
@@ -132,9 +180,8 @@ export const MemeBanner: React.FC<{
         transform: `translate(-50%, -50%) scale(${pop * out})`,
         borderRadius: 0,
         overflow: "hidden",
-        border: "1.5px solid rgba(96,165,250,0.3)",
-        boxShadow: "0 30px 60px rgba(5,9,41,0.34)",
-        background: C.luaDeep,
+        boxShadow: "0 30px 60px rgba(0, 0, 0, 0.34)",
+        background: C.obsidian,
         zIndex,
       }}
     >
@@ -144,6 +191,7 @@ export const MemeBanner: React.FC<{
           width: "100%",
           height: "100%",
           objectFit: "cover",
+          filter: "grayscale(100%) contrast(1.15)",
           transform: `scale(${1 + Math.max(0, frame - at) * 0.0007})`,
         }}
       />
@@ -154,13 +202,13 @@ export const MemeBanner: React.FC<{
             top: 16,
             left: 18,
             background: accent,
-            color: C.white,
-            fontFamily: FONT.sans,
+            color: C.obsidian,
+            fontFamily: FONT.mono,
             fontWeight: 700,
-            fontSize: 18,
+            fontSize: 16,
+            letterSpacing: "0.12em",
             padding: "6px 16px",
             borderRadius: 999,
-            boxShadow: "0 8px 20px rgba(0,0,0,0.28)",
           }}
         >
           {tag}
@@ -169,7 +217,7 @@ export const MemeBanner: React.FC<{
       {labels.map((l, idx) => {
         const lAt = l.at ?? at + 6;
         if (frame < lAt) return null;
-        const lPop = spr(frame, lAt, { damping: 10, stiffness: 220 });
+        const lPop = spr(frame, lAt, { damping: 13, stiffness: 220 });
         return (
           <div
             key={idx}
@@ -180,7 +228,7 @@ export const MemeBanner: React.FC<{
               transform: `translate(-50%, -50%) scale(${lPop}) rotate(${l.rotate ?? 0}deg)`,
             }}
           >
-            <MemeText text={l.text} size={l.size ?? 44} color={l.color ?? C.white} stroke={9} />
+            <MemeText text={l.text} size={l.size ?? 44} color={l.color ?? C.white} stroke={0} />
           </div>
         );
       })}

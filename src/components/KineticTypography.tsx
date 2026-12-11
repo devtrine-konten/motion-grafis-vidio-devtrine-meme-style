@@ -1,13 +1,12 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT } from "../theme";
-import { easeOut, easeOutBack, lerp, rand, spr } from "../lib/anim";
+import { easeOut, easeOutBack, easeOutExpo, lerp, rand, spr } from "../lib/anim";
 
 type Variant = "pop" | "slam" | "rise" | "glitch" | "type";
 
 /**
- * Word-by-word kinetic typography.
- * Highlighted words get the Devtrine cyan marker bar (drawn in after the word lands).
+ * Editorial kinetic typography using Devtrine Cyan highlights.
  */
 export const KineticText: React.FC<{
   text: string;
@@ -19,6 +18,8 @@ export const KineticText: React.FC<{
   highlightColor?: string;
   variant?: Variant;
   weight?: number;
+  baseWeight?: number;
+  highlightWeight?: number;
   align?: "center" | "left";
   lineHeight?: number;
   font?: string;
@@ -30,30 +31,33 @@ export const KineticText: React.FC<{
   text,
   start = 0,
   stagger = 4,
-  size = 96,
-  color = C.charcoal,
+  size = 84,
+  color = C.inkLight,
   highlight = [],
-  highlightColor = C.cyanLight,
-  variant = "pop",
-  weight = 900,
+  highlightColor = C.cyan,
+  variant = "rise",
+  weight = 700,
+  baseWeight,
+  highlightWeight = 800,
   align = "center",
-  lineHeight = 1.08,
+  lineHeight = 1.02,
   font = FONT.sans,
   italic = false,
   exitAt,
-  letterSpacing = -0.02,
+  letterSpacing = -0.04,
   style,
 }) => {
   const frame = useCurrentFrame();
   const words = text.split(" ");
   const exit = exitAt !== undefined ? lerp(frame, [exitAt, exitAt + 8], [1, 0], easeOut) : 1;
+  const resolvedBaseWeight = baseWeight ?? weight;
   let charCount = 0;
 
   return (
     <div
       style={{
         fontFamily: font,
-        fontWeight: weight,
+        fontWeight: resolvedBaseWeight,
         fontSize: size,
         lineHeight,
         color,
@@ -61,37 +65,38 @@ export const KineticText: React.FC<{
         letterSpacing: `${letterSpacing}em`,
         fontStyle: italic ? "italic" : "normal",
         opacity: exit,
-        transform: exit < 0.999 ? `translateY(${Math.round((1 - exit) * -30)}px)` : undefined,
+        transform: exit < 0.999 ? `translateY(${Math.round((1 - exit) * -24)}px)` : undefined,
         ...style,
       }}
     >
       {words.map((w, i) => {
         const d = start + i * stagger;
-        const s = spr(frame, d, variant === "slam" ? { damping: 14, stiffness: 260 } : { damping: 13, stiffness: 200 });
+        const s = spr(frame, d, variant === "slam" ? { damping: 15, stiffness: 280 } : { damping: 14, stiffness: 215 });
         const settled = Math.abs(1 - s) < 0.002 && frame > d + 18;
-        const cleanW = w.replace(/[?!.,…]/g, "");
-        const isHi = highlight.some((h) => h.replace(/[?!.,…]/g, "") === cleanW);
-        const bar = lerp(frame, [d + 5, d + 13], [0, 1], easeOut);
+        const cleanW = w.replace(/[?!.,…:]/g, "");
+        const isHi = highlight.some((h) => h.replace(/[?!.,…:]/g, "") === cleanW);
         let transform: string | undefined;
         let opacity = 1;
         let filter: string | undefined;
         let content: React.ReactNode = w;
 
         if (variant === "pop") {
-          transform = settled ? undefined : `scale(${s.toFixed(4)}) rotate(${((1 - s) * (i % 2 ? 12 : -12)).toFixed(2)}deg)`;
-          opacity = frame >= d ? 1 : 0;
+          const sc = 0.88 + 0.12 * s;
+          transform = settled ? undefined : `scale(${sc.toFixed(4)})`;
+          opacity = frame >= d ? lerp(frame, [d, d + 4], [0, 1], easeOut) : 0;
         } else if (variant === "slam") {
-          const sc = lerp(frame, [d, d + 6], [2.6, 1], easeOut);
+          const sc = lerp(frame, [d, d + 6], [1.75, 1], easeOut);
           transform = sc === 1 ? undefined : `scale(${sc.toFixed(4)})`;
           opacity = lerp(frame, [d, d + 3], [0, 1]);
         } else if (variant === "rise") {
-          transform = settled ? undefined : `translateY(${Math.round((1 - s) * size * 1.1)}px)`;
+          transform = settled ? undefined : `translateY(${Math.round((1 - s) * size * 1.05)}px)`;
+          opacity = frame >= d ? 1 : 0;
         } else if (variant === "glitch") {
           const g = frame - d;
-          const j = g >= 0 && g < 10 ? (rand(frame + i * 9) * 2 - 1) * 18 * (1 - g / 10) : 0;
+          const j = g >= 0 && g < 10 ? (rand(frame + i * 9) * 2 - 1) * 14 * (1 - g / 10) : 0;
           transform = j === 0 ? undefined : `translateX(${Math.round(j)}px)`;
           opacity = g >= 0 ? (g < 6 && rand(frame * 3 + i) < 0.3 ? 0.2 : 1) : 0;
-          if (g >= 0 && g < 10) filter = `drop-shadow(${-j * 0.6}px 0 0 ${C.red}) drop-shadow(${j * 0.6}px 0 0 ${C.cyan})`;
+          if (g >= 0 && g < 10) filter = `drop-shadow(${-j * 0.5}px 0 0 ${C.cyan})`;
         } else if (variant === "type") {
           const visible = Math.max(0, Math.floor((frame - start) / 1.4) - charCount);
           content = w.slice(0, visible);
@@ -106,27 +111,22 @@ export const KineticText: React.FC<{
               display: "inline-block",
               overflow: variant === "rise" ? "hidden" : "visible",
               verticalAlign: "top",
-              padding: "0 0.12em",
+              padding: "0 0.09em",
               position: "relative",
             }}
           >
-            {isHi && (
-              <span
-                style={{
-                  position: "absolute",
-                  left: "0.02em",
-                  right: "0.02em",
-                  top: "52%",
-                  bottom: "6%",
-                  background: highlightColor,
-                  transform: `scaleX(${bar})`,
-                  transformOrigin: "left center",
-                  borderRadius: 6,
-                  zIndex: 0,
-                }}
-              />
-            )}
-            <span style={{ display: "inline-block", position: "relative", zIndex: 1, transform, opacity, filter, transformOrigin: "50% 70%" }}>
+            <span
+              style={{
+                display: "inline-block",
+                position: "relative",
+                color: isHi ? highlightColor : color,
+                fontWeight: isHi ? highlightWeight : resolvedBaseWeight,
+                transform,
+                opacity,
+                filter,
+                transformOrigin: "50% 70%",
+              }}
+            >
               {content}
             </span>
           </span>
@@ -136,7 +136,7 @@ export const KineticText: React.FC<{
   );
 };
 
-/** Small rounded label (reference-inspired info pills). */
+/** Sleek borderless editorial pill. */
 export const Pill: React.FC<{
   text: string;
   bg?: string;
@@ -147,15 +147,15 @@ export const Pill: React.FC<{
   style?: React.CSSProperties;
 }> = ({
   text,
-  bg = C.charcoal,
-  color = C.white,
+  bg = C.inkLight,
+  color = C.paperLight,
   at = 0,
-  size = 26,
+  size = 22,
   icon,
   style,
 }) => {
   const frame = useCurrentFrame();
-  const s = spr(frame, at, { damping: 11, stiffness: 200 });
+  const s = spr(frame, at, { damping: 14, stiffness: 220 });
   return (
     <div
       style={{
@@ -165,10 +165,10 @@ export const Pill: React.FC<{
         background: bg,
         color,
         fontFamily: FONT.mono,
-        fontWeight: 800,
+        fontWeight: 700,
         fontSize: size,
-        letterSpacing: "0.12em",
-        padding: `${size * 0.35}px ${size * 0.8}px`,
+        letterSpacing: "0.14em",
+        padding: `${size * 0.38}px ${size * 0.85}px`,
         borderRadius: 999,
         transform: `scale(${s})`,
         opacity: frame >= at ? 1 : 0,
@@ -183,8 +183,7 @@ export const Pill: React.FC<{
 };
 
 /**
- * Chapter header — mono kicker + bold title with marker, + optional pills.
- * Positioned at the top safe area.
+ * Swiss Editorial Chapter Header — tracked mono kicker + animated 1px cyan rule + larger 74px title.
  */
 export const Header: React.FC<{
   kicker?: string;
@@ -197,56 +196,95 @@ export const Header: React.FC<{
   exitAt?: number;
 }> = ({ kicker, title, highlight = [], at = 0, pills = [], tone = "light", align = "left", exitAt }) => {
   const frame = useCurrentFrame();
-  const kickerChars = Math.max(0, Math.floor((frame - at) * 1.6));
-  const ink = tone === "dark" ? C.white : tone === "sepia" ? C.sepiaInk : C.charcoal;
+  const kickerChars = Math.max(0, Math.floor((frame - at) * 1.8));
+  const ink = tone === "dark" ? C.inkDark : C.inkLight;
+  const muted = tone === "dark" ? C.mutedDark : C.mutedLight;
+  const hiColor = tone === "dark" ? C.cyanLight : C.cyanDeep;
+  const ruleProgress = lerp(frame, [at + 2, at + 16], [0, 1], easeOutExpo);
   const exit = exitAt !== undefined ? lerp(frame, [exitAt, exitAt + 8], [1, 0]) : 1;
+
   return (
     <div
       style={{
         position: "absolute",
-        top: kicker ? 130 : 155,
-        left: 90,
-        right: 90,
+        top: kicker ? 118 : 145,
+        left: 72,
+        right: 72,
         textAlign: align,
         opacity: exit,
-        transform: exit < 0.999 ? `translateY(${Math.round((1 - exit) * -40)}px)` : undefined,
+        transform: exit < 0.999 ? `translateY(${Math.round((1 - exit) * -32)}px)` : undefined,
       }}
     >
       {kicker && (
         <div
           style={{
-            fontFamily: FONT.mono,
-            fontWeight: 700,
-            fontSize: 28,
-            letterSpacing: "0.16em",
-            color: tone === "dark" ? C.agSky : tone === "sepia" ? C.sepiaRed : C.agBlue,
-            marginBottom: 14,
-            height: 36,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: align === "center" ? "center" : "flex-start",
+            gap: 12,
+            marginBottom: 10,
+            height: 26,
           }}
         >
-          {kicker.slice(0, kickerChars)}
-          {kickerChars < kicker.length && frame >= at ? <span style={{ opacity: 0.6 }}>▍</span> : null}
+          <span
+            style={{
+              width: 28,
+              height: 1.5,
+              backgroundColor: hiColor,
+              display: "inline-block",
+              flexShrink: 0,
+            }}
+          />
+          <div
+            style={{
+              fontFamily: FONT.mono,
+              fontWeight: 600,
+              fontSize: 18,
+              letterSpacing: "0.22em",
+              color: muted,
+              textTransform: "uppercase",
+            }}
+          >
+            {kicker.slice(0, kickerChars)}
+          </div>
         </div>
       )}
       <KineticText
         text={title}
-        start={at + 6}
+        start={at + 4}
         stagger={3}
-        size={76}
+        size={74}
         variant="rise"
         color={ink}
         align={align}
         highlight={highlight}
-        highlightColor={tone === "dark" ? C.agBlue : tone === "sepia" ? "#E9B9A0" : "#BFDBFE"}
-        font={tone === "sepia" ? FONT.display : FONT.sans}
-        weight={tone === "sepia" ? 700 : 800}
-        letterSpacing={tone === "sepia" ? 0 : -0.02}
-        style={{ marginLeft: align === "left" ? "-0.12em" : 0 }}
+        highlightColor={hiColor}
+        font={FONT.sans}
+        baseWeight={500}
+        highlightWeight={900}
+        letterSpacing={-0.045}
+        style={{ marginLeft: align === "left" ? "-0.08em" : 0 }}
+      />
+      <div
+        style={{
+          marginTop: 14,
+          height: 1,
+          width: `${Math.round(ruleProgress * 100)}%`,
+          background: `linear-gradient(90deg, ${hiColor}, transparent 75%)`,
+          opacity: 0.65,
+        }}
       />
       {pills.length > 0 && (
-        <div style={{ display: "flex", gap: 14, marginTop: 20, justifyContent: align === "center" ? "center" : "flex-start" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: 12,
+            marginTop: 16,
+            justifyContent: align === "center" ? "center" : "flex-start",
+          }}
+        >
           {pills.map((p, i) => (
-            <Pill key={p.text} text={p.text} bg={p.bg} color={p.color} icon={p.icon} at={at + 14 + i * 4} />
+            <Pill key={p.text} text={p.text} bg={p.bg} color={p.color} icon={p.icon} at={at + 12 + i * 4} />
           ))}
         </div>
       )}
@@ -254,7 +292,7 @@ export const Header: React.FC<{
   );
 };
 
-/** Callout label with leader line (points at an object). */
+/** Callout label with 1px hairline leader. */
 export const Callout: React.FC<{ text: string; x: number; y: number; tx: number; ty: number; at?: number; bg?: string; color?: string }> = ({
   text,
   x,
@@ -262,18 +300,18 @@ export const Callout: React.FC<{ text: string; x: number; y: number; tx: number;
   tx,
   ty,
   at = 0,
-  bg = C.yellow,
-  color = C.charcoal,
+  bg = C.inkLight,
+  color = C.paperLight,
 }) => {
   const frame = useCurrentFrame();
   const line = lerp(frame, [at, at + 8], [0, 1], easeOut);
-  const s = spr(frame, at + 6, { damping: 10, stiffness: 200 });
+  const s = spr(frame, at + 6, { damping: 14, stiffness: 220 });
   if (frame < at) return null;
   return (
     <>
       <svg style={{ position: "absolute", inset: 0, overflow: "visible" }} width={1080} height={1920}>
-        <line x1={tx} y1={ty} x2={tx + (x - tx) * line} y2={ty + (y - ty) * line} stroke={C.charcoal} strokeWidth={4} />
-        <circle cx={tx} cy={ty} r={9} fill={bg} stroke={C.charcoal} strokeWidth={4} />
+        <line x1={tx} y1={ty} x2={tx + (x - tx) * line} y2={ty + (y - ty) * line} stroke={C.cyan} strokeWidth={1} />
+        <circle cx={tx} cy={ty} r={5} fill={C.cyan} />
       </svg>
       <div
         style={{
@@ -284,12 +322,12 @@ export const Callout: React.FC<{ text: string; x: number; y: number; tx: number;
           background: bg,
           color,
           fontFamily: FONT.mono,
-          fontWeight: 800,
-          fontSize: 30,
-          letterSpacing: "0.1em",
-          padding: "10px 22px",
+          fontWeight: 700,
+          fontSize: 24,
+          letterSpacing: "0.12em",
+          padding: "8px 20px",
           borderRadius: 999,
-          border: `4px solid ${C.charcoal}`,
+          border: `1px solid ${C.hairlineLight}`,
           whiteSpace: "nowrap",
         }}
       >
@@ -299,7 +337,7 @@ export const Callout: React.FC<{ text: string; x: number; y: number; tx: number;
   );
 };
 
-/** Comic speech bubble attached to the mascot. */
+/** Clean editorial speech pill with 1px hairline border. */
 export const SpeechBubble: React.FC<{ text: string; x: number; y: number; at: number; until?: number; tail?: "left" | "right"; size?: number; bg?: string; color?: string }> = ({
   text,
   x,
@@ -307,12 +345,12 @@ export const SpeechBubble: React.FC<{ text: string; x: number; y: number; at: nu
   at,
   until,
   tail = "left",
-  size = 40,
-  bg = C.white,
-  color = C.charcoal,
+  size = 34,
+  bg = C.paperLight,
+  color = C.inkLight,
 }) => {
   const frame = useCurrentFrame();
-  const s = spr(frame, at, { damping: 9, stiffness: 220 });
+  const s = spr(frame, at, { damping: 14, stiffness: 220 });
   const out = until !== undefined ? lerp(frame, [until, until + 6], [1, 0]) : 1;
   if (frame < at || out <= 0) return null;
   return (
@@ -325,27 +363,23 @@ export const SpeechBubble: React.FC<{ text: string; x: number; y: number; at: nu
         transformOrigin: tail === "left" ? "15% 120%" : "85% 120%",
         background: bg,
         color,
-        border: `5px solid ${C.charcoal}`,
-        borderRadius: 34,
-        padding: "16px 30px",
+        border: `1px solid ${C.hairlineLight}`,
+        borderRadius: 999,
+        padding: "14px 28px",
         fontFamily: FONT.sans,
-        fontWeight: 800,
+        fontWeight: 700,
         fontSize: size,
         whiteSpace: "nowrap",
-        boxShadow: `8px 8px 0 ${C.charcoal}`,
+        boxShadow: "0 16px 36px rgba(0, 0, 0, 0.14)",
       }}
     >
       {text}
-      <svg width={50} height={40} style={{ position: "absolute", bottom: -36, [tail === "left" ? "left" : "right"]: 34 }}>
-        <path d={tail === "left" ? "M4,0 L40,0 L6,34 Z" : "M10,0 L46,0 L44,34 Z"} fill={bg} stroke={C.charcoal} strokeWidth={5} strokeLinejoin="round" />
-        <rect x={0} y={-6} width={50} height={9} fill={bg} />
-      </svg>
     </div>
   );
 };
 
 export const popIn = (frame: number, at: number) => ({
-  transform: `scale(${spr(frame, at, { damping: 10, stiffness: 180 })})`,
+  transform: `scale(${spr(frame, at, { damping: 13, stiffness: 200 })})`,
   opacity: frame >= at ? 1 : 0,
 });
 

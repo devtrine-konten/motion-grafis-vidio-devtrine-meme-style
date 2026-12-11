@@ -1,16 +1,14 @@
 {
   "fps": 30,
   "scenes": [
-    { "id": "hook", "title": "Scene 01 — Kuota AI Terasa Lebih Boros", "duration": 236 },
-    { "id": "neonLaunch", "title": "Scene 02 — Gemini 4 Neon & 1st Anniversary", "duration": 265 },
-    { "id": "crossModel", "title": "Scene 03 — Laporan Lintas Model & Idle Drain", "duration": 385 },
-    { "id": "idleReaction", "title": "Scene 04 — Kok Kuotanya Jalan Terus?!", "duration": 114 },
-    { "id": "cacheReveal", "title": "Scene 05 — Dugaan Teknis: Prompt Caching", "duration": 131 },
-    { "id": "cacheHit", "title": "Scene 06 — Cara Kerja Prompt Cache Hit", "duration": 327 },
-    { "id": "cacheMiss", "title": "Scene 07 — Cache Miss & Pembengkakan Token", "duration": 254 },
-    { "id": "officialFix", "title": "Scene 08 — Pengakuan Tim & Klaim Fix +22%", "duration": 290 },
-    { "id": "evidenceSummary", "title": "Scene 09 — Laporan Teknis + Pengakuan Tim", "duration": 184 },
-    { "id": "discussionCta", "title": "Scene 10 — Diskusi Transparansi Token AI", "duration": 214 },
-    { "id": "outro", "title": "Scene 11 — Follow Devtrine Studio", "duration": 141 }
+    { "id": "recapHook", "title": "Scene 01 — GitHub 2026 Recap Hook", "duration": 276 },
+    { "id": "aiTakeover", "title": "Scene 02 — AI Mengambil Alih Programming", "duration": 203 },
+    { "id": "repo5CcSwitch", "title": "Scene 03 — #5 CC Switch", "duration": 456 },
+    { "id": "repo4Omarchy", "title": "Scene 04 — #4 Omarchy", "duration": 412 },
+    { "id": "repo3LlamaCpp", "title": "Scene 05 — #3 llama.cpp", "duration": 276 },
+    { "id": "repo2Vllm", "title": "Scene 06 — #2 vLLM", "duration": 331 },
+    { "id": "repo1OpenClaw", "title": "Scene 07 — #1 OpenClaw", "duration": 432 },
+    { "id": "recapSummary", "title": "Scene 08 — Top 5 Recap & CTA", "duration": 187 },
+    { "id": "devtrineOutro", "title": "Scene 09 — Follow Devtrine Studio", "duration": 112 }
   ]
 }

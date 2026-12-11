@@ -16,7 +16,12 @@ export const keys = (frame: number, input: number[], output: number[], easing: (
 
 export const easeOutBack = Easing.out(Easing.back(1.7));
 export const easeOut = Easing.out(Easing.cubic);
+export const easeOutExpo = Easing.out(Easing.exp);
 export const easeIn = Easing.in(Easing.cubic);
+
+/** Gentle continuous sine float helper for lively objects. */
+export const floatY = (frame: number, amp = 8, speed = 0.08, phase = 0) =>
+  Math.sin(frame * speed + phase) * amp;
 
 /** Deterministic pseudo-random in [0,1) from a numeric seed. */
 export const rand = (seed: number) => {
